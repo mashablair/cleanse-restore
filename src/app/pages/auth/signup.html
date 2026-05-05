@@ -1,0 +1,75 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <a routerLink="/" class="auth-logo">🌿 Cleanse<span>&</span>Restore</a>
+      <h2>Create your account</h2>
+      <p>Start your 30-day wellness journey today</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="auth-form">
+      @if (error()) {
+        <div class="auth-error">{{ error() }}</div>
+      }
+
+      <div class="form-group">
+        <label class="form-label" for="name">Your Name</label>
+        <input
+          class="form-input"
+          id="name"
+          type="text"
+          placeholder="e.g. Maria"
+          [(ngModel)]="name"
+          name="name"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address</label>
+        <input
+          class="form-input"
+          id="email"
+          type="email"
+          placeholder="you@example.com"
+          [(ngModel)]="email"
+          name="email"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input
+          class="form-input"
+          id="password"
+          type="password"
+          placeholder="At least 6 characters"
+          [(ngModel)]="password"
+          name="password"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="confirmPassword">Confirm Password</label>
+        <input
+          class="form-input"
+          id="confirmPassword"
+          type="password"
+          placeholder="Re-enter your password"
+          [(ngModel)]="confirmPassword"
+          name="confirmPassword"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg auth-submit" [disabled]="loading()">
+        {{ loading() ? 'Creating account...' : 'Create Account' }}
+      </button>
+    </form>
+
+    <p class="auth-switch">
+      Already have an account? <a routerLink="/login">Log in</a>
+    </p>
+  </div>
+</div>

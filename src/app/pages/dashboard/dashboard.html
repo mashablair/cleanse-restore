@@ -1,0 +1,176 @@
+@if (loading()) {
+  <div class="dash-loading">
+    <div class="spinner"></div>
+    <p>Loading your dashboard...</p>
+  </div>
+} @else {
+  <div class="dashboard">
+    <div class="container">
+      <!-- Greeting -->
+      <div class="dash-greeting">
+        <div class="greeting-text">
+          <h1>Hi, {{ userName }} 👋</h1>
+          <p class="greeting-sub">
+            Day {{ dayNumber() }} of 30
+            @if (phase()) {
+              · Phase {{ phase()!.phase === 'activate' ? '1' : phase()!.phase === 'cleanse' ? '2' : '3' }} – {{ phase()!.name }}
+            }
+          </p>
+        </div>
+        <div class="greeting-progress">
+          <div class="progress-ring">
+            <svg viewBox="0 0 80 80">
+              <circle cx="40" cy="40" r="34" fill="none" stroke="var(--color-border-light)" stroke-width="6" />
+              <circle cx="40" cy="40" r="34" fill="none" stroke="var(--color-primary)" stroke-width="6"
+                      [attr.stroke-dasharray]="213.6"
+                      [attr.stroke-dashoffset]="213.6 - (213.6 * progressPercent / 100)"
+                      stroke-linecap="round"
+                      transform="rotate(-90 40 40)" />
+            </svg>
+            <span class="progress-text">{{ progressPercent }}%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <!-- Left Column -->
+        <div class="dash-main">
+          <!-- Today's Checklist -->
+          <div class="card dash-card">
+            <div class="card-header">
+              <h3>📋 Today's Checklist</h3>
+              <span class="card-badge">{{ completedCount }} / {{ todayProducts().length }}</span>
+            </div>
+
+            @if (todayProducts().length === 0) {
+              <p class="empty-state">No products scheduled for today. Check your plan settings.</p>
+            } @else {
+              <div class="checklist">
+                @for (product of todayProducts(); track product.id) {
+                  <label class="checklist-item" [class.checklist-item--done]="isDoseCompleted(product.id)">
+                    <input
+                      type="checkbox"
+                      [checked]="isDoseCompleted(product.id)"
+                      (change)="toggleDose(product.id)"
+                    />
+                    <div class="checklist-info">
+                      <span class="checklist-name">{{ product.name }}</span>
+                      <span class="checklist-time">{{ product.timeOfDay }}</span>
+                    </div>
+                    <span class="checklist-desc">{{ product.description }}</span>
+                  </label>
+                }
+              </div>
+            }
+          </div>
+
+          <!-- Lifestyle Tracking -->
+          <div class="card dash-card">
+            <div class="card-header">
+              <h3>💚 Today's Wellness Check</h3>
+              @if (trackingSaved()) {
+                <span class="saved-badge">✓ Saved</span>
+              }
+            </div>
+
+            <div class="tracking-grid">
+              <!-- Sleep -->
+              <div class="tracking-item">
+                <label class="form-label">Sleep Hours</label>
+                <div class="tracking-input-row">
+                  <input type="range" min="3" max="12" step="0.5" [(ngModel)]="sleepHours" class="range-input" />
+                  <span class="range-value">{{ sleepHours }}h</span>
+                </div>
+              </div>
+
+              <!-- Sugar -->
+              <div class="tracking-item">
+                <label class="form-label">Sugar Intake</label>
+                <div class="tracking-options">
+                  <button [class.opt-active]="sugarIntake === 'none'" (click)="sugarIntake = 'none'" class="opt-btn">None</button>
+                  <button [class.opt-active]="sugarIntake === 'low'" (click)="sugarIntake = 'low'" class="opt-btn">Low</button>
+                  <button [class.opt-active]="sugarIntake === 'high'" (click)="sugarIntake = 'high'" class="opt-btn">High</button>
+                </div>
+              </div>
+
+              <!-- Movement -->
+              <div class="tracking-item">
+                <label class="form-label">Movement</label>
+                <div class="tracking-options">
+                  <button [class.opt-active]="movement === 'none'" (click)="movement = 'none'" class="opt-btn">None</button>
+                  <button [class.opt-active]="movement === 'gentle'" (click)="movement = 'gentle'" class="opt-btn">Gentle</button>
+                  <button [class.opt-active]="movement === '30+min'" (click)="movement = '30+min'" class="opt-btn">30+ min</button>
+                </div>
+              </div>
+
+              <!-- Mood -->
+              <div class="tracking-item">
+                <label class="form-label">Mood</label>
+                <div class="tracking-options mood-options">
+                  @for (label of moodLabels; track label; let i = $index) {
+                    <button [class.opt-active]="mood === i + 1" (click)="mood = i + 1" class="opt-btn mood-btn">
+                      {{ label }}
+                    </button>
+                  }
+                </div>
+              </div>
+
+              <!-- Energy -->
+              <div class="tracking-item">
+                <label class="form-label">Energy Level</label>
+                <div class="tracking-input-row">
+                  <input type="range" min="1" max="5" step="1" [(ngModel)]="energy" class="range-input" />
+                  <span class="range-value">{{ energyLabels[energy - 1] }}</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" (click)="saveTracking()">Save Today's Check-in</button>
+          </div>
+        </div>
+
+        <!-- Right Column / Sidebar -->
+        <div class="dash-sidebar">
+          <!-- Phase Info -->
+          @if (phase()) {
+            <div class="card dash-card phase-info-card">
+              <span class="badge badge-green">{{ phase()!.dayRange }}</span>
+              <h4>{{ phase()!.name }}</h4>
+              <p>{{ phase()!.description }}</p>
+              <p class="phase-focus"><strong>Focus:</strong> {{ phase()!.focus }}</p>
+            </div>
+          }
+
+          <!-- 7-Day Progress -->
+          <div class="card dash-card">
+            <h4>📊 7-Day Overview</h4>
+
+            @if (recentEntries().length === 0) {
+              <p class="empty-state">No entries yet. Start checking in daily to see your progress!</p>
+            } @else {
+              <div class="mini-chart">
+                @for (entry of recentEntries(); track entry.date) {
+                  <div class="chart-bar-group">
+                    <div class="chart-bar-track">
+                      <div class="chart-bar-fill" [style.height.%]="getBarHeight(entry)"></div>
+                    </div>
+                    <span class="chart-bar-label">{{ getBarLabel(entry) }}</span>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+
+          <!-- Quick Links -->
+          <div class="card dash-card">
+            <h4>Quick Links</h4>
+            <div class="quick-links">
+              <a routerLink="/schedule" class="quick-link">📅 View Full Schedule</a>
+              <a routerLink="/faq" class="quick-link">❓ FAQ & Common Issues</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+}

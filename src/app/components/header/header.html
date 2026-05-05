@@ -1,0 +1,26 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a routerLink="/" class="logo" (click)="closeMenu()">
+      <span class="logo-icon">🌿</span>
+      <span class="logo-text">Cleanse<span class="logo-amp">&</span>Restore</span>
+    </a>
+
+    <button class="mobile-toggle" (click)="toggleMenu()" [attr.aria-expanded]="mobileMenuOpen">
+      <span class="hamburger" [class.open]="mobileMenuOpen"></span>
+    </button>
+
+    <nav class="nav" [class.nav--open]="mobileMenuOpen">
+      <a routerLink="/" fragment="phases" class="nav-link" (click)="closeMenu()">The Phases</a>
+      <a routerLink="/" fragment="features" class="nav-link" (click)="closeMenu()">Features</a>
+      <a routerLink="/faq" class="nav-link" routerLinkActive="nav-link--active" (click)="closeMenu()">Support</a>
+
+      @if (authService.isAuthenticated()) {
+        <a routerLink="/dashboard" class="nav-link" routerLinkActive="nav-link--active" (click)="closeMenu()">Dashboard</a>
+        <button class="btn btn-sm btn-outline" (click)="authService.signOutUser(); closeMenu()">Log out</button>
+      } @else {
+        <a routerLink="/login" class="nav-link" routerLinkActive="nav-link--active" (click)="closeMenu()">Log in</a>
+        <a routerLink="/signup" class="btn btn-sm btn-primary" (click)="closeMenu()">Start 30-Day Detox</a>
+      }
+    </nav>
+  </div>
+</header>

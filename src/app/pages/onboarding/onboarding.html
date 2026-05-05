@@ -1,0 +1,150 @@
+<div class="onboarding-page">
+  <div class="onboarding-card">
+    <a routerLink="/" class="onboarding-logo">🌿 Cleanse<span>&</span>Restore</a>
+
+    <!-- Progress bar -->
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="(step() / totalSteps) * 100"></div>
+    </div>
+    <p class="progress-label">Step {{ step() }} of {{ totalSteps }}</p>
+
+    @if (error()) {
+      <div class="auth-error">{{ error() }}</div>
+    }
+
+    <!-- Step 1: Choose start date -->
+    @if (step() === 1) {
+      <div class="step-content">
+        <div class="step-icon">📅</div>
+        <h2>Choose Your Start Date</h2>
+        <p class="step-desc">Pick the day you'd like to begin your 30-day journey. Choose today or any future date that works for your schedule.</p>
+
+        <div class="form-group date-picker-group">
+          <label class="form-label" for="startDate">Start Date</label>
+          <input
+            class="form-input"
+            id="startDate"
+            type="date"
+            [min]="minDate"
+            [(ngModel)]="startDate"
+            name="startDate"
+          />
+        </div>
+      </div>
+    }
+
+    <!-- Step 2: Confirm products -->
+    @if (step() === 2) {
+      <div class="step-content">
+        <div class="step-icon">🧴</div>
+        <h2>Confirm Your Products</h2>
+        <p class="step-desc">Select the doTERRA products you have on hand. We'll customize your daily schedule accordingly.</p>
+
+        <div class="products-grid">
+          @for (product of allProducts; track product.id) {
+            <label class="product-item" [class.product-item--selected]="isProductSelected(product.id)">
+              <input
+                type="checkbox"
+                [checked]="isProductSelected(product.id)"
+                (change)="toggleProduct(product.id)"
+              />
+              <div class="product-info">
+                <strong>{{ product.name }}</strong>
+                <span class="product-time">{{ product.timeOfDay }}</span>
+              </div>
+            </label>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Step 3: Lifestyle baseline -->
+    @if (step() === 3) {
+      <div class="step-content">
+        <div class="step-icon">🌱</div>
+        <h2>Your Lifestyle Baseline</h2>
+        <p class="step-desc">Help us understand where you're starting so we can track your progress over the next 30 days.</p>
+
+        <div class="form-group">
+          <label class="form-label">Current Sleep Quality</label>
+          <div class="radio-group">
+            <label class="radio-option" [class.radio-option--selected]="sleepQuality === 'poor'">
+              <input type="radio" name="sleep" value="poor" [(ngModel)]="sleepQuality" /> Poor
+            </label>
+            <label class="radio-option" [class.radio-option--selected]="sleepQuality === 'fair'">
+              <input type="radio" name="sleep" value="fair" [(ngModel)]="sleepQuality" /> Fair
+            </label>
+            <label class="radio-option" [class.radio-option--selected]="sleepQuality === 'good'">
+              <input type="radio" name="sleep" value="good" [(ngModel)]="sleepQuality" /> Good
+            </label>
+            <label class="radio-option" [class.radio-option--selected]="sleepQuality === 'great'">
+              <input type="radio" name="sleep" value="great" [(ngModel)]="sleepQuality" /> Great
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Sugar / Processed Food Habits</label>
+          <div class="radio-group">
+            <label class="radio-option" [class.radio-option--selected]="sugarHabits === 'high'">
+              <input type="radio" name="sugar" value="high" [(ngModel)]="sugarHabits" /> High
+            </label>
+            <label class="radio-option" [class.radio-option--selected]="sugarHabits === 'moderate'">
+              <input type="radio" name="sugar" value="moderate" [(ngModel)]="sugarHabits" /> Moderate
+            </label>
+            <label class="radio-option" [class.radio-option--selected]="sugarHabits === 'low'">
+              <input type="radio" name="sugar" value="low" [(ngModel)]="sugarHabits" /> Low
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Movement Frequency</label>
+          <div class="radio-group">
+            <label class="radio-option" [class.radio-option--selected]="movementFreq === 'sedentary'">
+              <input type="radio" name="movement" value="sedentary" [(ngModel)]="movementFreq" /> Sedentary
+            </label>
+            <label class="radio-option" [class.radio-option--selected]="movementFreq === 'low'">
+              <input type="radio" name="movement" value="low" [(ngModel)]="movementFreq" /> 1-2x/week
+            </label>
+            <label class="radio-option" [class.radio-option--selected]="movementFreq === 'moderate'">
+              <input type="radio" name="movement" value="moderate" [(ngModel)]="movementFreq" /> 3-4x/week
+            </label>
+            <label class="radio-option" [class.radio-option--selected]="movementFreq === 'active'">
+              <input type="radio" name="movement" value="active" [(ngModel)]="movementFreq" /> 5+/week
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Main Goals (select all that apply)</label>
+          <div class="goals-grid">
+            @for (goal of goals; track goal) {
+              <label class="goal-chip" [class.goal-chip--selected]="isGoalSelected(goal)">
+                <input type="checkbox" [checked]="isGoalSelected(goal)" (change)="toggleGoal(goal)" />
+                {{ goal }}
+              </label>
+            }
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Navigation -->
+    <div class="step-nav">
+      @if (step() > 1) {
+        <button class="btn btn-outline" (click)="prevStep()">← Back</button>
+      } @else {
+        <div></div>
+      }
+
+      @if (step() < totalSteps) {
+        <button class="btn btn-primary" (click)="nextStep()">Continue →</button>
+      } @else {
+        <button class="btn btn-primary btn-lg" (click)="finish()" [disabled]="loading()">
+          {{ loading() ? 'Setting up...' : 'Start My Journey 🌿' }}
+        </button>
+      }
+    </div>
+  </div>
+</div>

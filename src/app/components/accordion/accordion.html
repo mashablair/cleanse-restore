@@ -1,0 +1,17 @@
+<div class="accordion">
+  @for (item of items; track item.question; let i = $index) {
+    <div class="accordion-item" [class.accordion-item--open]="openIndex === i">
+      <button class="accordion-header" (click)="toggle(i)">
+        <span class="accordion-title">{{ item.question }}</span>
+        <span class="accordion-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M5 8L10 13L15 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </button>
+      <div class="accordion-body">
+        <p>{{ item.answer }}</p>
+      </div>
+    </div>
+  }
+</div>

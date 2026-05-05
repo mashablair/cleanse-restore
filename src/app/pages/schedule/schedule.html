@@ -1,0 +1,73 @@
+<div class="schedule-page">
+  <div class="container">
+    <div class="schedule-header">
+      <span class="badge badge-green">SAMPLE SCHEDULE</span>
+      <h1>30-Day Cleanse &amp; Restore Schedule</h1>
+      <p>Here's a preview of the full 30-day protocol. Sign up to get your personalized, interactive version.</p>
+    </div>
+
+    <!-- Phase overview -->
+    <div class="phase-overview">
+      @for (phase of phases; track phase.phase) {
+        <div class="phase-overview-card card" [class]="'phase-bg-' + phase.phase">
+          <span class="phase-tag">{{ phase.dayRange }}</span>
+          <h3>{{ phase.name }}</h3>
+          <p>{{ phase.focus }}</p>
+        </div>
+      }
+    </div>
+
+    <!-- Day-by-day table -->
+    <div class="schedule-table-wrap">
+      <table class="schedule-table">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Phase</th>
+            <th>Morning</th>
+            <th>Midday</th>
+            <th>Evening</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (day of days; track day.day) {
+            <tr [class]="getPhaseClass(day.phase.phase)">
+              <td class="day-num">{{ day.day }}</td>
+              <td>
+                <span class="phase-pill" [class]="'pill-' + day.phase.phase">
+                  {{ day.phase.name }}
+                </span>
+              </td>
+              <td>
+                @for (p of day.products; track p.id) {
+                  @if (p.timeOfDay === 'morning') {
+                    <span class="product-tag">{{ p.name }}</span>
+                  }
+                }
+              </td>
+              <td>
+                @for (p of day.products; track p.id) {
+                  @if (p.timeOfDay === 'midday') {
+                    <span class="product-tag">{{ p.name }}</span>
+                  }
+                }
+              </td>
+              <td>
+                @for (p of day.products; track p.id) {
+                  @if (p.timeOfDay === 'evening') {
+                    <span class="product-tag">{{ p.name }}</span>
+                  }
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="schedule-cta">
+      <a routerLink="/signup" class="btn btn-primary btn-lg">Start Your Personalized Plan</a>
+      <a routerLink="/" class="btn btn-outline">Back to Home</a>
+    </div>
+  </div>
+</div>
