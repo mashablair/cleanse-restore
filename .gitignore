@@ -48,6 +48,7 @@ Thumbs.db
 !.env.example
 src/environments/environment.local.ts
 src/environments/environment.*.local.ts
+src/environments/firebase-config.local.ts
 
 # Firebase / Google service accounts
 **/*firebase-adminsdk*.json
