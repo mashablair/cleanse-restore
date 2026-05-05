@@ -1,68 +1,88 @@
-/* ── Design System ── */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+/* ── Cleanse & Restore — Design System ──────────────────────────────────
+   Editorial wellness tokens. Single source of truth.
+   Accent palette is swappable via .accent-{sage|blush|clay|mint} on <body>.
+   ──────────────────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-  /* Colors */
-  --color-bg: #f7faf8;
-  --color-surface: #ffffff;
-  --color-primary: #2f9f77;
-  --color-primary-dark: #247a5c;
-  --color-primary-soft: #d6f0e5;
-  --color-primary-softer: #edf8f3;
-  --color-accent: #f1c6e7;
-  --color-accent-soft: #fdf0fa;
-  --color-text-main: #122024;
-  --color-text-muted: #56676c;
-  --color-text-light: #8a9da3;
-  --color-border: #e2ebe7;
-  --color-border-light: #f0f5f3;
-  --color-error: #d94f4f;
-  --color-error-soft: #fdf0f0;
-  --color-success: #2f9f77;
-  --color-warning: #e6a817;
+  /* ── Surfaces ── */
+  --color-bg:           oklch(97% 0.012 95);
+  --color-bg-warm:      oklch(95% 0.018 75);
+  --color-surface:      oklch(98.5% 0.008 95);
 
-  /* Typography */
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: 'Playfair Display', Georgia, serif;
+  /* ── Ink ── */
+  --color-text-main:    oklch(26% 0.02 140);
+  --color-text-muted:   oklch(40% 0.018 140);
+  --color-text-light:   oklch(56% 0.014 140);
+  --color-border:       oklch(85% 0.012 110);
+  --color-border-light: oklch(90% 0.01 110);
 
-  /* Spacing */
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
+  /* ── Accent (default sage; overridden by .accent-* classes) ── */
+  --color-primary:        oklch(62% 0.055 145);
+  --color-primary-dark:   oklch(42% 0.065 145);
+  --color-primary-soft:   oklch(88% 0.04 145);
+  --color-primary-softer: oklch(94% 0.025 145);
+  --color-primary-tint:   oklch(96% 0.015 145);
+
+  /* Legacy aliases kept so existing pages don't break before they're ported */
+  --color-accent:      var(--color-primary-soft);
+  --color-accent-soft: var(--color-primary-tint);
+  --color-error:       oklch(58% 0.14 25);
+  --color-error-soft:  oklch(95% 0.03 25);
+  --color-success:     var(--color-primary-dark);
+  --color-warning:     oklch(70% 0.12 75);
+
+  /* ── Type ── */
+  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+
+  /* ── Spacing ── */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
   --space-2xl: 48px;
   --space-3xl: 64px;
   --space-4xl: 96px;
+  --space-5xl: 144px;
 
-  /* Borders & Shadows */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  /* ── Borders & Shadows ── */
+  --radius-sm:   8px;
+  --radius-md:   14px;
+  --radius-lg:   22px;
+  --radius-xl:   28px;
   --radius-full: 9999px;
-  --shadow-soft: 0 4px 24px rgba(7, 51, 31, 0.06);
-  --shadow-md: 0 8px 32px rgba(7, 51, 31, 0.08);
-  --shadow-lg: 0 16px 40px rgba(7, 51, 31, 0.1);
+  --shadow-soft: 0 4px 24px -8px color-mix(in oklch, var(--color-primary) 18%, transparent);
+  --shadow-md:   0 12px 36px -12px color-mix(in oklch, var(--color-primary) 22%, transparent);
+  --shadow-lg:   0 30px 80px -20px color-mix(in oklch, var(--color-primary) 35%, transparent);
 
-  /* Transitions */
-  --transition-fast: 150ms ease;
-  --transition-base: 250ms ease;
-  --transition-slow: 400ms ease;
+  /* ── Motion ── */
+  --transition-fast: 180ms cubic-bezier(.4,.7,.3,1);
+  --transition-base: 280ms cubic-bezier(.4,.7,.3,1);
+  --transition-slow: 480ms cubic-bezier(.3,.7,.3,1);
 
-  /* Layout */
-  --max-width: 1200px;
-  --header-height: 72px;
+  /* ── Layout ── */
+  --max-width: 1440px;
+  --header-height: 76px;
+  --pad-y: clamp(5rem, 10vw, 9rem);
+  --container-max: var(--max-width);
+  --container-pad: clamp(1.5rem, 4vw, 3.5rem);
+
+  /* Optional ornamental tracking for serif headlines */
+  --serif-track: -0.015em;
 }
+
+/* ── Accent palettes (matched chroma + L, varying H) ── */
+.accent-sage  { --color-primary: oklch(62% 0.055 145); --color-primary-dark: oklch(42% 0.065 145); --color-primary-soft: oklch(88% 0.04 145); --color-primary-softer: oklch(94% 0.025 145); --color-primary-tint: oklch(96% 0.015 145); }
+.accent-blush { --color-primary: oklch(70% 0.07 25);   --color-primary-dark: oklch(48% 0.08 25);   --color-primary-soft: oklch(91% 0.04 25);  --color-primary-softer: oklch(96% 0.018 25); --color-primary-tint: oklch(97% 0.01 25); }
+.accent-clay  { --color-primary: oklch(64% 0.075 55);  --color-primary-dark: oklch(46% 0.08 55);   --color-primary-soft: oklch(89% 0.04 55);  --color-primary-softer: oklch(95% 0.022 55); --color-primary-tint: oklch(97% 0.012 55); }
+.accent-mint  { --color-primary: oklch(74% 0.065 175); --color-primary-dark: oklch(50% 0.07 175);  --color-primary-soft: oklch(92% 0.04 175); --color-primary-softer: oklch(96% 0.02 175);  --color-primary-tint: oklch(97% 0.012 175); }
 
 /* ── Reset ── */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
   font-size: 16px;
@@ -77,44 +97,50 @@ body {
   background-color: var(--color-bg);
   line-height: 1.6;
   min-height: 100vh;
+  overflow-x: hidden;
 }
+
+/* Subtle paper grain — gives surfaces an editorial, breathable feel */
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+  z-index: 1;
+}
+
+/* Keep app content above the grain */
+app-root { position: relative; z-index: 2; display: block; }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1.2;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: var(--serif-track);
   color: var(--color-text-main);
 }
 
-h1 { font-size: 2.75rem; }
-h2 { font-size: 2rem; }
-h3 { font-size: 1.5rem; }
+h1 { font-size: clamp(3rem, 7vw, 6.5rem); }
+h2 { font-size: clamp(2.25rem, 4.5vw, 4rem); }
+h3 { font-size: 1.75rem; }
 h4 { font-size: 1.25rem; }
 
 p {
   color: var(--color-text-muted);
-  line-height: 1.7;
+  line-height: 1.65;
+  text-wrap: pretty;
 }
 
 a {
-  color: var(--color-primary);
+  color: inherit;
   text-decoration: none;
   transition: color var(--transition-fast);
 }
 
-a:hover {
-  color: var(--color-primary-dark);
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-ul, ol {
-  list-style: none;
-}
+img { max-width: 100%; height: auto; display: block; }
+ul, ol { list-style: none; }
 
 button {
   cursor: pointer;
@@ -122,107 +148,107 @@ button {
   border: none;
   outline: none;
   background: none;
+  color: inherit;
 }
 
 input, select, textarea {
   font-family: var(--font-body);
   font-size: 1rem;
+  color: inherit;
 }
 
-/* ── Utility Classes ── */
+/* ── Editorial type utilities ── */
+.serif    { font-family: var(--font-display); letter-spacing: var(--serif-track); }
+.italic   { font-style: italic; }
+.display  { font-family: var(--font-display); font-weight: 300; line-height: 0.95; letter-spacing: -0.015em; }
+.eyebrow  {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+  font-weight: 500;
+}
+.lede     {
+  font-size: clamp(1.05rem, 1.1vw + 0.6rem, 1.2rem);
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  max-width: 52ch;
+}
+.num-mono { font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+
+/* ── Container ── */
 .container {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 var(--space-lg);
+  padding: 0 clamp(1.5rem, 4vw, 3.5rem);
+  position: relative;
 }
 
 .section {
-  padding: var(--space-4xl) 0;
+  padding: clamp(5rem, 10vw, 9rem) 0;
 }
 
-.section-header {
-  text-align: center;
-  margin-bottom: var(--space-3xl);
-}
-
-.section-header h2 {
-  margin-bottom: var(--space-md);
-}
-
-.section-header p {
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-/* Buttons */
+/* ── Buttons ── */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-sm);
-  padding: 14px 28px;
+  padding: 14px 24px;
   border-radius: var(--radius-full);
-  font-weight: 600;
-  font-size: 0.95rem;
-  transition: all var(--transition-base);
+  font-weight: 500;
+  font-size: 0.92rem;
+  letter-spacing: 0.005em;
+  transition: transform var(--transition-base), background var(--transition-base), color var(--transition-base);
   white-space: nowrap;
 }
 
 .btn-primary {
-  background-color: var(--color-primary);
-  color: white;
+  background-color: var(--color-text-main);
+  color: var(--color-bg);
 }
-
 .btn-primary:hover {
   background-color: var(--color-primary-dark);
   transform: translateY(-1px);
-  box-shadow: var(--shadow-md);
 }
 
 .btn-outline {
-  border: 2px solid var(--color-primary);
-  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-main);
   background: transparent;
 }
-
 .btn-outline:hover {
-  background-color: var(--color-primary-soft);
+  background-color: var(--color-primary-tint);
+  border-color: var(--color-primary-soft);
 }
 
 .btn-white {
-  background: white;
-  color: var(--color-primary);
-  font-weight: 600;
+  background: var(--color-surface);
+  color: var(--color-text-main);
 }
-
 .btn-white:hover {
   background: var(--color-primary-soft);
 }
 
-.btn-sm {
-  padding: 10px 20px;
-  font-size: 0.875rem;
-}
+.btn-sm { padding: 10px 18px; font-size: 0.85rem; }
+.btn-lg { padding: 16px 30px; font-size: 1rem; }
 
-.btn-lg {
-  padding: 18px 36px;
-  font-size: 1.05rem;
-}
+.btn .arr { transition: transform var(--transition-base); }
+.btn:hover .arr { transform: translateX(3px); }
 
-/* Cards */
+/* ── Cards ── */
 .card {
   background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
   border-radius: var(--radius-lg);
   padding: var(--space-xl);
-  box-shadow: var(--shadow-soft);
   transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
 
-.card:hover {
-  box-shadow: var(--shadow-md);
-}
+.card:hover { box-shadow: var(--shadow-soft); }
 
-/* Badge */
+/* ── Badge ── */
 .badge {
   display: inline-block;
   padding: 4px 12px;
@@ -235,22 +261,15 @@ input, select, textarea {
 
 .badge-green {
   background: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
 }
 
-.badge-pink {
-  background: var(--color-accent-soft);
-  color: #b05694;
-}
-
-/* Form Elements */
-.form-group {
-  margin-bottom: var(--space-lg);
-}
+/* ── Form ── */
+.form-group { margin-bottom: var(--space-lg); }
 
 .form-label {
   display: block;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 0.875rem;
   margin-bottom: var(--space-sm);
   color: var(--color-text-main);
@@ -258,24 +277,22 @@ input, select, textarea {
 
 .form-input {
   width: 100%;
-  padding: 12px 16px;
-  border: 2px solid var(--color-border);
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   font-size: 1rem;
   color: var(--color-text-main);
   background: var(--color-surface);
-  transition: border-color var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .form-input:focus {
   outline: none;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-primary-soft);
+  border-color: var(--color-primary-dark);
+  box-shadow: 0 0 0 3px var(--color-primary-tint);
 }
 
-.form-input::placeholder {
-  color: var(--color-text-light);
-}
+.form-input::placeholder { color: var(--color-text-light); }
 
 .form-error {
   color: var(--color-error);
@@ -283,7 +300,6 @@ input, select, textarea {
   margin-top: var(--space-xs);
 }
 
-/* Checkbox / Radio */
 .form-check {
   display: flex;
   align-items: center;
@@ -296,17 +312,52 @@ input, select, textarea {
 .form-check input[type="radio"] {
   width: 20px;
   height: 20px;
-  accent-color: var(--color-primary);
+  accent-color: var(--color-primary-dark);
   cursor: pointer;
 }
 
+/* ── Decorative atoms ── */
+.deco-dot-rule {
+  background-image: radial-gradient(circle, var(--color-primary-dark) 1px, transparent 1.5px);
+  background-size: 8px 1px;
+  background-repeat: repeat-x;
+  background-position: center;
+  height: 1px;
+}
+
+.deco-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.vert-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+}
+
+/* Reveal-on-scroll (toggle .in via IntersectionObserver in component) */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.7,.3,1);
+}
+.reveal.in { opacity: 1; transform: none; }
+
 /* ── Responsive ── */
-@media (max-width: 768px) {
-  h1 { font-size: 2rem; }
-  h2 { font-size: 1.5rem; }
-  h3 { font-size: 1.25rem; }
+@media (max-width: 880px) {
+  h1 { font-size: clamp(2.25rem, 9vw, 3.25rem); }
+  h2 { font-size: 1.85rem; }
+  h3 { font-size: 1.4rem; }
   .container { padding: 0 var(--space-md); }
-  .section { padding: var(--space-3xl) 0; }
-  .btn { padding: 12px 24px; }
-  .btn-lg { padding: 14px 28px; font-size: 1rem; }
+  .section { padding: clamp(3rem, 8vw, 5rem) 0; }
+  .btn-lg { padding: 14px 26px; font-size: 0.95rem; }
 }

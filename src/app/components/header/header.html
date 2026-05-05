@@ -1,11 +1,19 @@
 <header class="site-header">
   <div class="container header-inner">
     <a routerLink="/" class="logo" (click)="closeMenu()">
-      <span class="logo-icon">🌿</span>
-      <span class="logo-text">Cleanse<span class="logo-amp">&</span>Restore</span>
+      <span class="logo-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22V6"/>
+          <path d="M12 12c-3 0-5-1.5-5-4 2.5 0 5 1 5 4z"/>
+          <path d="M12 9c2.5 0 4.5-1.2 4.5-3.5-2 0-4.5.8-4.5 3.5z"/>
+          <path d="M12 16c-2.5 0-4-1-4-3 2 0 4 .8 4 3z"/>
+        </svg>
+      </span>
+      <span class="logo-text">Cleanse <span class="logo-amp">&amp;</span> Restore</span>
     </a>
 
-    <button class="mobile-toggle" (click)="toggleMenu()" [attr.aria-expanded]="mobileMenuOpen">
+    <button class="mobile-toggle" (click)="toggleMenu()" [attr.aria-expanded]="mobileMenuOpen" aria-label="Menu">
       <span class="hamburger" [class.open]="mobileMenuOpen"></span>
     </button>
 
@@ -19,8 +27,16 @@
         <button class="btn btn-sm btn-outline" (click)="authService.signOutUser(); closeMenu()">Log out</button>
       } @else {
         <a routerLink="/login" class="nav-link" routerLinkActive="nav-link--active" (click)="closeMenu()">Log in</a>
-        <a routerLink="/signup" class="btn btn-sm btn-primary" (click)="closeMenu()">Start 30-Day Detox</a>
+        <a routerLink="/signup" class="btn btn-sm btn-primary" (click)="closeMenu()">Start your 30 days</a>
       }
+      <app-accent-picker />
     </nav>
+  </div>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      @for (item of stripItems; track item) { <span>{{ item }}</span> }
+      @for (item of stripItems; track $index) { <span>{{ item }}</span> }
+    </div>
   </div>
 </header>
