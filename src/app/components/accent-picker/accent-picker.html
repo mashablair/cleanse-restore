@@ -1,0 +1,33 @@
+<div class="accent-picker">
+  <button
+    class="accent-trigger"
+    type="button"
+    (click)="toggle()"
+    [attr.aria-expanded]="open"
+    aria-label="Change accent color"
+  >
+    <span class="swatch" [style.background]="current().swatch"></span>
+    <span class="trigger-label">{{ current().label }}</span>
+    <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+      <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  @if (open) {
+    <div class="accent-menu" role="listbox">
+      @for (opt of options; track opt.value) {
+        <button
+          type="button"
+          class="accent-option"
+          [class.is-current]="opt.value === theme.accent()"
+          (click)="pick(opt.value)"
+          role="option"
+          [attr.aria-selected]="opt.value === theme.accent()"
+        >
+          <span class="swatch" [style.background]="opt.swatch"></span>
+          <span>{{ opt.label }}</span>
+        </button>
+      }
+    </div>
+  }
+</div>

@@ -23,15 +23,15 @@ describe('LandingComponent', () => {
   it('should display the hero headline', () => {
     const el: HTMLElement = fixture.nativeElement;
     const h1 = el.querySelector('h1');
-    expect(h1?.textContent).toContain('30 Days to a');
-    expect(h1?.textContent).toContain('Lighter');
+    expect(h1?.textContent).toContain('Thirty days');
+    expect(h1?.textContent).toContain('lighter,');
   });
 
-  it('should have a signup CTA button', () => {
+  it('should have a signup CTA link', () => {
     const el: HTMLElement = fixture.nativeElement;
-    const cta = el.querySelector('a[href="/signup"]') as HTMLAnchorElement;
+    const cta = el.querySelector('.btn-primary');
     expect(cta).toBeTruthy();
-    expect(cta?.textContent).toContain('Start 30-Day Detox');
+    expect(cta?.textContent).toContain('Start your 30-day detox');
   });
 
   it('should display phase cards', () => {
@@ -51,9 +51,9 @@ describe('LandingComponent', () => {
     expect(component.faqItems.length).toBeLessThanOrEqual(5);
   });
 
-  it('should display step cards', () => {
+  it('should display steps', () => {
     const el: HTMLElement = fixture.nativeElement;
-    const steps = el.querySelectorAll('.step-card');
+    const steps = el.querySelectorAll('.step');
     expect(steps.length).toBe(3);
   });
 });

@@ -1,16 +1,28 @@
 import { Component, Input } from '@angular/core';
 
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 @Component({
   selector: 'app-accordion',
   standalone: true,
+  imports: [],
   templateUrl: './accordion.html',
-  styleUrl: './accordion.css'
+  styleUrl: './accordion.css',
 })
 export class AccordionComponent {
-  @Input({ required: true }) items: { question: string; answer: string }[] = [];
-  openIndex: number | null = null;
+  @Input() items: FaqItem[] = [];
+  @Input() initialOpen = 0;
+
+  openIndex = 0;
+
+  ngOnInit() {
+    this.openIndex = this.initialOpen;
+  }
 
   toggle(index: number) {
-    this.openIndex = this.openIndex === index ? null : index;
+    this.openIndex = this.openIndex === index ? -1 : index;
   }
 }

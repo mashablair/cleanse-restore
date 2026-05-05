@@ -32,19 +32,18 @@ describe('AccordionComponent', () => {
     expect(items.length).toBe(3);
   });
 
-  it('should start with no item open', () => {
-    expect(component.openIndex).toBeNull();
+  it('should start with first item open', () => {
+    expect(component.openIndex).toBe(0);
   });
 
   it('should open an item when clicked', () => {
-    component.toggle(0);
-    expect(component.openIndex).toBe(0);
+    component.toggle(1);
+    expect(component.openIndex).toBe(1);
   });
 
   it('should close an item when clicked again', () => {
     component.toggle(0);
-    component.toggle(0);
-    expect(component.openIndex).toBeNull();
+    expect(component.openIndex).toBe(-1);
   });
 
   it('should switch to a different item', () => {
